@@ -47,6 +47,22 @@ h2{font-size:30px;margin:0 0 6px;color:var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 footer{background:var(--dark);color:#c9b48a;text-align:center;padding:22px 5%;font-size:14px}
 @media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:340px;margin:auto}nav{display:none}}
+
+.stage{cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%;transition:transform .15s,border-color .15s}
+.stage:hover{transform:translateY(-3px);border-color:var(--gold)}
+.stage.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.hint{display:block;margin-top:10px;color:var(--gold);font-weight:800;font-size:14px}
+.panel{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{margin:0 0 14px;color:var(--gold)}
+.years{display:flex;flex-wrap:wrap;gap:10px}
+.yr,.tab{font:inherit;cursor:pointer;padding:9px 20px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--text);font-weight:800}
+.yr.on,.tab.on{background:linear-gradient(135deg,#e2b75a,#b8862b);color:#1a0f06}
+.tbl{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--gold)}
+.empty{color:var(--muted);margin:6px 0 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -79,13 +95,20 @@ footer{background:var(--dark);color:#c9b48a;text-align:center;padding:22px 5%;fo
 
 <section id="stages" style="padding-top:0"><div class="wrap">
 <h2>المراحل الدراسية</h2>
-<p class="sub">بنغطي كل المراحل من أولى ابتدائي لحد تالتة ثانوي.</p>
+<p class="sub">اضغط على المرحلة، واختار السنة، وشوف المواد والمدرسين والمواعيد.</p>
 <div class="cards">
-<div class="card"><div class="ic">📘</div><h3>المرحلة الابتدائية</h3><p>من الصف الأول لحد الصف السادس الابتدائي.</p></div>
-<div class="card"><div class="ic">📗</div><h3>المرحلة الإعدادية</h3><p>الأول والتاني والتالت الإعدادي.</p></div>
-<div class="card"><div class="ic">📕</div><h3>المرحلة الثانوية</h3><p>أولى وتانية وتالتة ثانوي.</p></div>
+<button class="card stage" data-s="p"><div class="ic">📘</div><h3>المرحلة الابتدائية</h3><p>من الصف الأول لحد الصف السادس الابتدائي.</p><span class="hint">اضغط لعرض السنين ◂</span></button>
+<button class="card stage" data-s="e"><div class="ic">📗</div><h3>المرحلة الإعدادية</h3><p>الأول والتاني والتالت الإعدادي.</p><span class="hint">اضغط لعرض السنين ◂</span></button>
+<button class="card stage" data-s="s"><div class="ic">📕</div><h3>المرحلة الثانوية</h3><p>أولى وتانية وتالتة ثانوي، عام وأزهر ولغات.</p><span class="hint">اضغط لعرض السنين ◂</span></button>
 </div>
-<div class="chips"><span class="chip">عام</span><span class="chip">أزهر</span><span class="chip">لغات</span></div>
+<div class="panel" id="panel" hidden>
+<h3 id="ptitle"></h3>
+<div class="years" id="years"></div>
+<div id="detail" hidden>
+<div class="years" id="tabs" style="margin-top:18px"></div>
+<div class="tbl" id="tbl"></div>
+</div>
+</div>
 </div></section>
 
 <section id="contact" style="padding-top:0"><div class="wrap">
@@ -101,6 +124,50 @@ footer{background:var(--dark);color:#c9b48a;text-align:center;padding:22px 5%;fo
 </div>
 </div></section>
 
-<footer>© سنتر الكرامة التعليمي، المطرية · El-Karama Education Center</footer>
+<footer>© سنتر الكرامة التعليمي، المطرية · El-Karama Education Center<br>تمت بواسطة اسر مصطفي</footer>
+<script>
+var STAGES={
+p:{t:'المرحلة الابتدائية',y:['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي']},
+e:{t:'المرحلة الإعدادية',y:['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي']},
+s:{t:'المرحلة الثانوية',y:['الصف الأول الثانوي','الصف الثاني الثانوي','الصف الثالث الثانوي']}
+};
+var TRACKS=['عام','أزهر','لغات'];
+/* لإضافة البيانات: SCHEDULE['الصف الأول الثانوي']['عام']=[{m:'المادة',t:'المدرس',d:'الموعد'}]; */
+var SCHEDULE={};
+var $=function(i){return document.getElementById(i)};
+var curYear=null;
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function showTable(track){
+  var rows=(SCHEDULE[curYear]&&SCHEDULE[curYear][track])||[];
+  var box=$('tbl');box.textContent='';
+  if(!rows.length){box.appendChild(mk('p','empty','المواد والمدرسين والمواعيد هتتضاف قريباً. للاستفسار كلمنا على أرقام التواصل تحت.'));return}
+  var tb=mk('table'),h=mk('tr');
+  ['المادة','المدرس','الموعد'].forEach(function(x){h.appendChild(mk('th','',x))});
+  tb.appendChild(h);
+  rows.forEach(function(r){var tr=mk('tr');[r.m,r.t,r.d].forEach(function(x){tr.appendChild(mk('td','',x||''))});tb.appendChild(tr)});
+  box.appendChild(tb);
+}
+function showYear(y,btn){
+  curYear=y;
+  Array.prototype.forEach.call($('years').children,function(b){b.classList.toggle('on',b===btn)});
+  var tabs=$('tabs');tabs.textContent='';
+  TRACKS.forEach(function(tr,i){
+    var b=mk('button','tab'+(i===0?' on':''),tr);b.type='button';
+    b.onclick=function(){Array.prototype.forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b)});showTable(tr)};
+    tabs.appendChild(b);
+  });
+  $('detail').hidden=false;showTable(TRACKS[0]);
+}
+function showStage(k,card){
+  var s=STAGES[k];
+  Array.prototype.forEach.call(document.querySelectorAll('.stage'),function(c){c.classList.toggle('on',c===card)});
+  $('ptitle').textContent=s.t;
+  var ys=$('years');ys.textContent='';$('detail').hidden=true;curYear=null;
+  s.y.forEach(function(y){var b=mk('button','yr',y);b.type='button';b.onclick=function(){showYear(y,b)};ys.appendChild(b)});
+  $('panel').hidden=false;
+  $('panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+Array.prototype.forEach.call(document.querySelectorAll('.stage'),function(c){c.onclick=function(){showStage(c.getAttribute('data-s'),c)}});
+</script>
 </body>
 </html>
