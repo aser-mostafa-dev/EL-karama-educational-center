@@ -7,7 +7,7 @@
 <meta name="claude:search" content="موقع تعريفي لسنتر الكرامة التعليمي في المطرية. فيه نبذة عن السنتر والمراحل الدراسية من أولى ابتدائي لتالتة ثانوي عام وأزهر ولغات وأرقام التواصل بالاتصال والواتساب والعنوان وزر الخريطة. بتصميم دافئ بألوان الدهبي والبني والأحمر مستوحى من لوجو السنتر.">
 <meta name="description" content="سنتر الكرامة التعليمي في المطرية، شارع الترولي أعلى مسجد الكرامة. لكل المراحل من أولى ابتدائي لتالتة ثانوي، عام وأزهر ولغات. للتواصل: 01155179887">
 <meta property="og:type" content="website"><meta property="og:title" content="سنتر الكرامة التعليمي - المطرية"><meta property="og:description" content="كل المراحل من أولى ابتدائي لتالتة ثانوي، عام وأزهر ولغات. للتواصل: 01155179887"><meta property="og:image" content="https://mohaaaaaa111.github.io/EL-karama-educational-center/preview.jpg"><meta name="theme-color" content="#1a0f06">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
 :root{--bg:#f6ecd8;--surface:#fff8e8;--text:#2a1a0c;--muted:#6b5238;--gold:#b8862b;--gold2:#e2b75a;--red:#8f1d1d;--dark:#1a0f06;--line:rgba(120,80,20,.28);--head:#fff8e8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,6 +81,27 @@ th{color:var(--gold)}
 .bin input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 .bin button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-weight:800;background:var(--red);color:#fff}
 .wa{position:fixed;left:16px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:11;background:#25D366;color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b8862b' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");background-size:64px 64px}
+h1,h2,.brand span{font-family:'Reem Kufi','Cairo',Tahoma,Arial,sans-serif}
+h2{font-size:clamp(28px,5vw,40px);text-align:center;font-weight:700}
+h2::after{content:"";display:block;width:140px;height:18px;margin:8px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='18' viewBox='0 0 140 18'%3E%3Cg fill='none' stroke='%23b8862b' stroke-width='1.4'%3E%3Cpath d='M0 9h54M86 9h54'/%3E%3Crect x='64' y='3' width='12' height='12'/%3E%3Crect x='64' y='3' width='12' height='12' transform='rotate(45 70 9)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.sub{text-align:center}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 18%,#5c3416,#1a0f06 68%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23e2b75a' stroke-opacity='.3' stroke-width='1.2'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");background-size:96px 96px;pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(40px,7.5vw,72px);line-height:1.15;font-weight:700}
+.hero img{aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;border-radius:999px 999px 26px 26px;outline:2px solid rgba(226,183,90,.55);outline-offset:9px}
+.card.stage{border-radius:130px 130px 22px 22px;padding:36px 22px 22px;text-align:center;border:2px solid var(--ac,var(--gold))}
+.stage:nth-child(1){--ac:var(--gold)}.stage:nth-child(2){--ac:var(--red)}.stage:nth-child(3){--ac:#8a6a3a}
+.stage .ic{width:68px;height:68px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ac) 20%,transparent)}
+.panel{border-top:4px solid var(--gold);border-radius:8px 8px 26px 26px}
+.card{border-radius:22px}
+footer{border-top:3px double var(--gold2)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.hero h1,.hero p,.hero .btns{animation:rise .8s both}
+.hero p{animation-delay:.15s}.hero .btns{animation-delay:.3s}
+.hero img{animation:rise 1s .2s both}
+@media (prefers-reduced-motion:reduce){.hero *{animation:none!important}}
 </style>
 </head>
 <body>
