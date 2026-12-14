@@ -71,7 +71,7 @@ th{color:var(--gold)}
 .bhead{background:linear-gradient(135deg,#e2b75a,#b8862b);color:#1a0f06;font-weight:800;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .bhead button{background:none;border:0;font-size:18px;cursor:pointer;color:inherit}
 .bmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.bm{max-width:88%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.7;word-break:break-word}
+.bm{white-space:pre-line;max-width:88%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.7;word-break:break-word}
 .bm.b{background:var(--bg);border:1px solid var(--line);align-self:flex-start}
 .bm.u{background:var(--red);color:#fff;align-self:flex-end}
 .bm a{display:block;margin-top:6px;color:var(--gold);font-weight:800;text-decoration:underline}
@@ -81,13 +81,13 @@ th{color:var(--gold)}
 .bin input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 .bin button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-weight:800;background:var(--red);color:#fff}
 .wa{position:fixed;left:16px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px));z-index:11;background:#25D366;color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b8862b' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");background-size:64px 64px}
+body{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCI+PGRlZnM+PGcgaWQ9ImUiPjxwYXRoIGQ9Ik03MCA2MDBWMzMwQzcwIDE5MCAxOTAgMTIwIDMwMCAyOEM0MTAgMTIwIDUzMCAxOTAgNTMwIDMzMFY2MDBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNhODc4MmEiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAgMjE0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjEyIj48cmVjdCB4PSItNzAiIHk9Ii03MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiLz48cmVjdCB4PSItNzAiIHk9Ii03MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPjwvZz48cGF0aCBkPSJNMjU4IDI1MEwyNjggMTgyQzI4OCAxNzAgMzEyIDE3MCAzMzIgMTgyTDM0MiAyNTBDMzE4IDI2MiAyODIgMjYyIDI1OCAyNTBaIiBmaWxsPSIjYTg3ODJhIi8+PHBhdGggZD0iTTMwMCAxNzNDMzM2IDE1MCAzODAgMTcyIDM2OCAyMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4NzgyYSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYyIDIxMkgzNzZMMzgwIDI2MkgzNThaIiBmaWxsPSIjYTg3ODJhIi8+PHBhdGggZD0iTTMwMCAzNTZDMjYyIDMzNCAyMDUgMzM2IDE2OCAzNTRWNDQ4QzIwNSA0MzIgMjYyIDQzMCAzMDAgNDU0Wk0zMDAgMzU2QzMzOCAzMzQgMzk1IDMzNiA0MzIgMzU0VjQ0OEMzOTUgNDMyIDMzOCA0MzAgMzAwIDQ1NFoiIGZpbGw9IiNhODc4MmEiLz48cGF0aCBkPSJNMTYwIDQ2NkMyMDUgNDQ2IDI2MiA0NDYgMzAwIDQ2OEMzMzggNDQ2IDM5NSA0NDYgNDQwIDQ2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTIzMiA2MDBWNTY2QzIzMiA1MjAgMzY4IDUyMCAzNjggNTY2VjYwMFpNMTY4IDUxMEwxNzggNDc4TDE4OCA1MTBWNjAwSDE2OFpNNDEyIDUxMEw0MjIgNDc4TDQzMiA1MTBWNjAwSDQxMloiIGZpbGw9IiNhODc4MmEiLz48cGF0aCBkPSJNNDQgNjAwSDU1NiIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjI2Ii8+PC9nPjwvZGVmcz48ZyBvcGFjaXR5PSIwLjExIj48dXNlIGhyZWY9IiNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCAyMCkgc2NhbGUoLjIpIi8+PHVzZSBocmVmPSIjZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkwIDE4MCkgc2NhbGUoLjIpIi8+PC9nPjwvc3ZnPg==");background-size:320px 320px}
 h1,h2,.brand span{font-family:'Reem Kufi','Cairo',Tahoma,Arial,sans-serif}
 h2{font-size:clamp(28px,5vw,40px);text-align:center;font-weight:700}
 h2::after{content:"";display:block;width:140px;height:18px;margin:8px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='18' viewBox='0 0 140 18'%3E%3Cg fill='none' stroke='%23b8862b' stroke-width='1.4'%3E%3Cpath d='M0 9h54M86 9h54'/%3E%3Crect x='64' y='3' width='12' height='12'/%3E%3Crect x='64' y='3' width='12' height='12' transform='rotate(45 70 9)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .sub{text-align:center}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 18%,#5c3416,#1a0f06 68%)}
-.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23e2b75a' stroke-opacity='.3' stroke-width='1.2'%3E%3Crect x='14' y='14' width='36' height='36'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");background-size:96px 96px;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCI+PGRlZnM+PGcgaWQ9ImUiPjxwYXRoIGQ9Ik03MCA2MDBWMzMwQzcwIDE5MCAxOTAgMTIwIDMwMCAyOEM0MTAgMTIwIDUzMCAxOTAgNTMwIDMzMFY2MDBaIiBmaWxsPSJub25lIiBzdHJva2U9IiNhODc4MmEiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAgMjE0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjEyIj48cmVjdCB4PSItNzAiIHk9Ii03MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiLz48cmVjdCB4PSItNzAiIHk9Ii03MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxNDAiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIvPjwvZz48cGF0aCBkPSJNMjU4IDI1MEwyNjggMTgyQzI4OCAxNzAgMzEyIDE3MCAzMzIgMTgyTDM0MiAyNTBDMzE4IDI2MiAyODIgMjYyIDI1OCAyNTBaIiBmaWxsPSIjYTg3ODJhIi8+PHBhdGggZD0iTTMwMCAxNzNDMzM2IDE1MCAzODAgMTcyIDM2OCAyMTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E4NzgyYSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMzYyIDIxMkgzNzZMMzgwIDI2MkgzNThaIiBmaWxsPSIjYTg3ODJhIi8+PHBhdGggZD0iTTMwMCAzNTZDMjYyIDMzNCAyMDUgMzM2IDE2OCAzNTRWNDQ4QzIwNSA0MzIgMjYyIDQzMCAzMDAgNDU0Wk0zMDAgMzU2QzMzOCAzMzQgMzk1IDMzNiA0MzIgMzU0VjQ0OEMzOTUgNDMyIDMzOCA0MzAgMzAwIDQ1NFoiIGZpbGw9IiNhODc4MmEiLz48cGF0aCBkPSJNMTYwIDQ2NkMyMDUgNDQ2IDI2MiA0NDYgMzAwIDQ2OEMzMzggNDQ2IDM5NSA0NDYgNDQwIDQ2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjEyIi8+PHBhdGggZD0iTTIzMiA2MDBWNTY2QzIzMiA1MjAgMzY4IDUyMCAzNjggNTY2VjYwMFpNMTY4IDUxMEwxNzggNDc4TDE4OCA1MTBWNjAwSDE2OFpNNDEyIDUxMEw0MjIgNDc4TDQzMiA1MTBWNjAwSDQxMloiIGZpbGw9IiNhODc4MmEiLz48cGF0aCBkPSJNNDQgNjAwSDU1NiIgc3Ryb2tlPSIjYTg3ODJhIiBzdHJva2Utd2lkdGg9IjI2Ii8+PC9nPjwvZGVmcz48ZyBvcGFjaXR5PSIwLjIiPjx1c2UgaHJlZj0iI2UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwIDIwKSBzY2FsZSguMikiLz48dXNlIGhyZWY9IiNlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTAgMTgwKSBzY2FsZSguMikiLz48L2c+PC9zdmc+");background-size:320px 320px;pointer-events:none}
 .hero .wrap{position:relative}
 .hero h1{font-size:clamp(40px,7.5vw,72px);line-height:1.15;font-weight:700}
 .hero img{aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;border-radius:999px 999px 26px 26px;outline:2px solid rgba(226,183,90,.55);outline-offset:9px}
@@ -270,7 +270,7 @@ var WA=['كلمنا واتساب','https://wa.me/201155179887?text='+encodeURICo
 var KB=[
 {k:['عنوان','فين','مكان','وين','اين','موقع','خريطه','توصل'],a:'عنوان السنتر: شارع الترولي، أعلى مسجد الكرامة، بجوار مجمع بلال بن رباح، المطرية.',l:['افتح الخريطة','https://www.google.com/maps/search/?api=1&query=مسجد+الكرامة+شارع+الترولي+المطرية']},
 {k:['رقم','ارقام','تليفون','موبايل','اتصال','اتصل','كلم','تواصل','هاتف'],a:'أرقام التواصل: 01155179887 و 01220222351.',l:WA},
-{k:['ميعاد','مواعيد','معاد','جدول','امتي','ايام','حصه','حصص'],a:'مواعيد الابتدائي والإعدادي موجودة في قسم «المراحل الدراسية»: اختار المرحلة والسنة (والمسار). ولباقي المواعيد كلمنا على واتساب.',l:['المراحل الدراسية','#stages']},
+{k:['ميعاد','مواعيد','معاد','جدول','امتي','ايام','حصه','حصص'],a:'اكتب السنة اللي عايز مواعيدها، مثلاً: مواعيد تانية إعدادي أزهر. أو شوفها في قسم «المراحل الدراسية». ولأي مواعيد تانية كلمنا على واتساب.',l:['المراحل الدراسية','#stages']},
 {k:['مدرس','معلم','مواد','ماده','استاذ','دكتور'],a:'عندنا نخبة من أفضل المدرسين لكل الشعب: عام وأزهر ولغات. للمواد وأسماء المدرسين كلمنا على واتساب.',l:WA},
 {k:['حجز','احجز','اسجل','تسجيل','اشترك','اشتراك','انضم'],a:'للحجز والتسجيل كلمنا على واتساب وهنساعدك.',l:WA},
 {k:['سعر','اسعار','مصاريف','كام','بكام','فلوس','تكلفه'],a:'الأسعار بتختلف حسب المرحلة والمادة. كلمنا على واتساب ونقولك التفاصيل.',l:WA},
@@ -285,7 +285,40 @@ var KB=[
 var NONE={a:'مش متأكد من الإجابة دي. كلمنا على واتساب وهنرد عليك.',l:WA};
 function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
 KB.forEach(function(e){e.n=e.k.map(norm)});
-function find(q){var s=norm(q),best=null,bs=0;KB.forEach(function(e){var c=0;e.n.forEach(function(k){if(s.indexOf(k)>-1)c++});if(c>bs){bs=c;best=e}});return best||NONE}
+var SK=['ميعاد','مواعيد','معاد','جدول','امتي','ايام','حصه','حصص'].map(norm);
+var ORD={1:['اول','اولي','واحد','1'],2:['تاني','تانيه','ثاني','ثانيه','2'],3:['تالت','تالته','تلاته','ثالث','ثالثه','ثلاثه','3'],4:['رابع','رابعه','اربعه','4'],5:['خامس','خامسه','خمسه','5'],6:['سادس','سادسه','سته','6']};
+var YN={p:['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي'],e:['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي'],s:['الصف الأول بكالوريا','الصف الثاني بكالوريا','الصف الثالث الثانوي']};
+function detect(q){
+  var s=norm(q),tk=[].concat.apply([],s.split(/[\s،,؟?!.]+/).map(function(w){var v=[w,w.replace(/^و/,'')];return v.concat(v.map(function(x){return x.replace(/^ال/,'')}))})),st=null,ys=[],tr=null;
+  if(/ابتدا/.test(s))st='p';else if(/اعداد/.test(s))st='e';else if(/ثانو|بكالوريا/.test(s))st='s';
+  Object.keys(ORD).forEach(function(n){if(ORD[n].some(function(w){return tk.indexOf(w)>-1}))ys.push(+n)});
+  if(/ازهر/.test(s))tr='أزهر';else if(/لغات/.test(s))tr='لغات';else if(tk.indexOf('عام')>-1)tr='عام';
+  return {st:st,ys:ys,tr:tr}
+}
+function lines(rows){return rows.map(function(r){return '• '+[r.m,r.t,r.d].filter(Boolean).join(' - ')}).join('\n')}
+function sched(d){
+  if(!d.st&&!d.ys.length)return null;
+  if(!d.st)return {a:'تقصد أنهي مرحلة؟ اكتب السنة مع المرحلة، مثلاً: مواعيد تانية إعدادي.'};
+  if(!d.ys.length)return {a:'اكتب السنة اللي عايز مواعيدها، مثلاً: مواعيد تانية إعدادي أزهر.'};
+  var groups=[],names=[];
+  function add(title,rows){for(var i=0;i<groups.length;i++)if(groups[i].rows===rows){groups[i].t.push(title);return}groups.push({t:[title],rows:rows})}
+  d.ys.forEach(function(n){
+    var nm=YN[d.st][n-1];if(!nm)return;names.push(nm);
+    var S=SCHEDULE[nm];if(!S)return;
+    if(Array.isArray(S)){if(S.length)add(nm,S);return}
+    (d.tr?[d.tr]:['عام','أزهر','لغات']).forEach(function(k){if(S[k]&&S[k].length)add(nm+' ('+k+')',S[k])});
+  });
+  if(!names.length)return {a:'السنة دي مش موجودة في المرحلة اللي اخترتها. اكتب مثلاً: مواعيد تانية إعدادي.'};
+  if(!groups.length)return {a:'مواعيد '+names.join(' و')+(d.tr?' ('+d.tr+')':'')+' لسه مش متضافة في الموقع. كلمنا على واتساب ونبعتهالك.',l:WA};
+  return {a:groups.map(function(g){return 'مواعيد '+g.t.join(' و')+':\n'+lines(g.rows)}).join('\n\n'),l:['شوف كل المواعيد في الموقع','#stages']};
+}
+function find(q){
+  var s=norm(q),best=null,bs=0;
+  KB.forEach(function(e){var c=0;e.n.forEach(function(k){if(s.indexOf(k)>-1)c++});if(c>bs){bs=c;best=e}});
+  var d=detect(q),isS=SK.some(function(k){return s.indexOf(k)>-1});
+  if(isS||(d.st&&d.ys.length&&(!best||best.k.indexOf('مراحل')>-1))){var r=sched(d);if(r)return r}
+  return best||NONE
+}
 
 var box=document.getElementById('bbox'),msgs=document.getElementById('bmsgs'),inp=document.getElementById('bi'),started=false;
 function add(txt,cls,l){
@@ -299,7 +332,7 @@ function ask(q){q=q.trim();if(!q)return;add(q,'u');inp.value='';setTimeout(funct
 function open(){
   box.hidden=false;
   if(!started){started=true;add('أهلاً بيك في سنتر الكرامة! أنا مساعد آلي بجاوب على الأسئلة الشائعة. تحب تسأل عن إيه؟','b');
-    var q=document.getElementById('bq');['العنوان','المراحل الدراسية','أرقام التواصل','الحجز'].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){ask(x)};q.appendChild(b)})}
+    var q=document.getElementById('bq');['العنوان','المواعيد','المراحل الدراسية','أرقام التواصل','الحجز'].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){ask(x)};q.appendChild(b)})}
   inp.focus();
 }
 document.getElementById('bfab').onclick=function(){if(box.hidden)open();else box.hidden=true};
@@ -314,6 +347,9 @@ function u(){t=false;r.style.setProperty('--lift',Math.max(0,window.innerHeight-
 function q(){if(!t){t=true;requestAnimationFrame(u)}}
 window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);u();
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
 </body>
 </html>
