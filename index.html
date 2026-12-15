@@ -48,7 +48,7 @@ h2{font-size:30px;margin:0 0 6px;color:var(--gold)}
 .num{direction:ltr;unicode-bidi:embed;font-size:24px;font-weight:800;margin:4px 0 12px;display:block}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 footer{background:var(--dark);color:#c9b48a;text-align:center;padding:22px 5%;font-size:14px}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:340px;margin:auto}header{flex-wrap:wrap;justify-content:center}nav{width:100%;justify-content:center;gap:14px;font-size:15px}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero img{max-width:340px;margin:auto}header{flex-wrap:wrap;justify-content:center}nav{width:100%;justify-content:center;gap:10px;font-size:13.5px}#tg{position:absolute;left:10px;top:8px;width:36px;height:36px;font-size:17px}}
 
 .stage{cursor:pointer;text-align:right;font:inherit;color:inherit;width:100%;transition:transform .15s,border-color .15s}
 .stage:hover{transform:translateY(-3px);border-color:var(--gold)}
@@ -102,6 +102,7 @@ footer{border-top:3px double var(--gold2)}
 .hero p{animation-delay:.15s}.hero .btns{animation-delay:.3s}
 .hero img{animation:rise 1s .2s both}
 @media (prefers-reduced-motion:reduce){.hero *{animation:none!important}}
+nav{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -197,6 +198,29 @@ SCHEDULE['الصف الأول الإعدادي']={
 SCHEDULE['الصف الثاني الإعدادي']={
 'عام':[R('عربي','مستر صبحي شاهين','السبت الساعة 7'),R('رياضيات','مستر احمد عاطف','الأحد الساعة 7'),R('دراسات','ميس منال عبد الستار','الاثنين الساعة 6'),R('علوم','مستر مصطفي محمود','الثلاثاء الساعة 7'),R('رياضيات','مستر احمد عاطف','الأربعاء الساعة 6'),R('انجليزي','مستر حسام حسن','الأربعاء الساعة 7')],
 'أزهر':[R('علوم','مستر مصطفي محمود','السبت الساعة 3:30'),R('عربي','مستر محمد سراج','السبت الساعة 4:30'),R('انجليزي','مستر حسن رزق','الأحد الساعة 4'),R('دراسات','ميس منال عبد الستار','الاثنين الساعة 6'),R('رياضيات','ميس تسنيم محمود','الثلاثاء الساعة 2:30'),R('شرعي','ميس ناهله هشام','الأربعاء الساعة 4')]};
+
+var B1={
+ phil1:R('فلسفة (المجموعة الأولى)','مستر حسام الشاذلي','السبت الساعة 5'),
+ eng:R('انجليزي','مستر محمود سيد','السبت الساعة 7:30'),
+ math:R('رياضيات','مستر احمد حواش','السبت الساعة 12'),
+ ger:R('الماني','هير محمد سمير','الأحد الساعة 6'),
+ fr:R('فرنساوي','مسيو محمد جلال','الأحد'),
+ it:R('ايطالي','سنيور عبدالله عادل','الأحد الساعة 6'),
+ sci1:R('علوم متكاملة (المجموعة الأولى)','دكتور زياد محمود','الأحد الساعة 3:30'),
+ hist1:R('تاريخ (المجموعة الأولى)','مستر محمود طه','الاثنين الساعة 4'),
+ prog:R('برمجة','احمد حسين','الثلاثاء الساعة 3:30'),
+ hist2:R('تاريخ (المجموعة الثانية)','محمود طه','الثلاثاء الساعة 7'),
+ sci2:R('علوم متكاملة (المجموعة الثانية)','دكتور زياد محمود','الأربعاء الساعة 1:30'),
+ ar:R('عربي','مستر محمود السكري','الأربعاء الساعة 5'),
+ phil2:R('فلسفة (المجموعة الثانية)','حسام الشاذلي','الخميس الساعة 2'),
+ mathN:R('رياضيات','العالمي احمد النقيب','الخميس الساعة 4'),
+ eng2:R('انجليزي (المجموعة الثانية)','مستر محمود سيد','الجمعة الساعة 3:30')
+};
+SCHEDULE['الصف الأول بكالوريا']={
+ 'عام':[B1.phil1,B1.eng,B1.math,B1.ger,B1.fr,B1.it,B1.sci1,B1.hist1,B1.prog,B1.hist2,B1.sci2,B1.ar,B1.phil2,B1.mathN,B1.eng2],
+ 'أزهر':[B1.phil1,B1.eng,B1.math,R('الفقه الشافعي','مستر محمد يوسف','السبت الساعة 3:30'),B1.sci1,B1.hist1,B1.prog,B1.hist2,B1.sci2,B1.ar,B1.phil2,B1.mathN,B1.eng2,R('تاريخ ازهري','مستر سيد دسوقي','الساعة 3:30'),R('المواد العربية (ازهر)','مستر فتحي العراقي','الساعة 4')],
+ 'لغات':[R('Integrated Sciences','مستر ماريو الجندي','السبت الساعة 2'),B1.phil1,B1.eng,B1.ger,B1.fr,B1.it,B1.hist1,B1.hist2,B1.ar,B1.phil2,R('Math','مستر كريم الشاعر','الخميس الساعة 4'),B1.eng2,R('Up Stream','ميس مريم','الجمعة الساعة 5')]
+};
 var BAC=['الطب وعلوم الحياة','الهندسة وعلوم الحاسب','الأعمال','الآداب والفنون'];
 var PATHS={'الصف الثاني بكالوريا':{'عام':BAC,'لغات':BAC,'أزهر':['الطب وعلوم الحياة','الهندسة وعلوم الحاسب','الآداب وإدارة الأعمال']}};
 var $=function(i){return document.getElementById(i)};
@@ -310,6 +334,7 @@ function sched(d){
   });
   if(!names.length)return {a:'السنة دي مش موجودة في المرحلة اللي اخترتها. اكتب مثلاً: مواعيد تانية إعدادي.'};
   if(!groups.length)return {a:'مواعيد '+names.join(' و')+(d.tr?' ('+d.tr+')':'')+' لسه مش متضافة في الموقع. كلمنا على واتساب ونبعتهالك.',l:WA};
+  if(!d.tr&&groups.reduce(function(n,g){return n+g.rows.length},0)>14)return {a:'مواعيد '+names.join(' و')+' مقسومة حسب المسار. اكتب المسار مع السؤال، مثلاً: مواعيد '+names[0]+' عام، أو أزهر، أو لغات.',l:['شوف المواعيد في الموقع','#stages']};
   return {a:groups.map(function(g){return 'مواعيد '+g.t.join(' و')+':\n'+lines(g.rows)}).join('\n\n'),l:['شوف كل المواعيد في الموقع','#stages']};
 }
 function find(q){
@@ -349,7 +374,11 @@ window.addEventListener('scroll',q,{passive:true});window.addEventListener('resi
 })();
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+if('serviceWorker' in navigator){
+var had=!!navigator.serviceWorker.controller,rl=false;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});
+window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>
