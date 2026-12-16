@@ -6,7 +6,7 @@
 <title>سنتر الكرامة التعليمي - المطرية</title>
 <meta name="claude:search" content="موقع تعريفي لسنتر الكرامة التعليمي في المطرية. فيه نبذة عن السنتر والمراحل الدراسية من أولى ابتدائي لتالتة ثانوي عام وأزهر ولغات وأرقام التواصل بالاتصال والواتساب والعنوان وزر الخريطة. بتصميم دافئ بألوان الدهبي والبني والأحمر مستوحى من لوجو السنتر.">
 <meta name="description" content="سنتر الكرامة التعليمي في المطرية، شارع الترولي أعلى مسجد الكرامة. لكل المراحل من أولى ابتدائي لتالتة ثانوي، عام وأزهر ولغات. للتواصل: 01155179887">
-<meta property="og:type" content="website"><meta property="og:title" content="سنتر الكرامة التعليمي - المطرية"><meta property="og:description" content="كل المراحل من أولى ابتدائي لتالتة ثانوي، عام وأزهر ولغات. للتواصل: 01155179887"><meta property="og:image" content="https://mohaaaaaa111.github.io/EL-karama-educational-center/preview.jpg"><meta name="theme-color" content="#1a0f06">
+<meta property="og:type" content="website"><meta property="og:title" content="سنتر الكرامة التعليمي - المطرية"><meta property="og:description" content="كل المراحل من أولى ابتدائي لتالتة ثانوي، عام وأزهر ولغات. للتواصل: 01155179887"><meta property="og:image" content="https://aser-mostafa-dev.github.io/EL-karama-educational-center/preview.jpg"><meta name="theme-color" content="#1a0f06">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
 :root{--bg:#f6ecd8;--surface:#fff8e8;--text:#2a1a0c;--muted:#6b5238;--gold:#b8862b;--gold2:#e2b75a;--red:#8f1d1d;--dark:#1a0f06;--line:rgba(120,80,20,.28);--head:#fff8e8;
@@ -319,20 +319,21 @@ var KB=[
 {k:['شكرا','تسلم','متشكر'],a:'العفو! لو محتاج أي حاجة تانية اسألني.'}
 ];
 var NONE={a:'مش متأكد من الإجابة دي. كلمنا على واتساب وهنرد عليك.',l:WA};
-function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase()}
+function norm(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).toLowerCase()}
 KB.forEach(function(e){e.n=e.k.map(norm)});
 var SK=['ميعاد','مواعيد','معاد','جدول','امتي','ايام','حصه','حصص'].map(norm);
 var ORD={1:['اول','اولي','واحد','1'],2:['تاني','تانيه','ثاني','ثانيه','2'],3:['تالت','تالته','تلاته','ثالث','ثالثه','ثلاثه','3'],4:['رابع','رابعه','اربعه','4'],5:['خامس','خامسه','خمسه','5'],6:['سادس','سادسه','سته','6']};
 var YN={p:['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي'],e:['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي'],s:['الصف الأول بكالوريا','الصف الثاني بكالوريا','الصف الثالث الثانوي']};
 function detect(q){
-  var s=norm(q),tk=[].concat.apply([],s.split(/[\s،,؟?!.]+/).map(function(w){var v=[w,w.replace(/^و/,'')];return v.concat(v.map(function(x){return x.replace(/^ال/,'')}))})),st=null,ys=[],tr=null;
+  var s=norm(q),tk=[].concat.apply([],s.split(/[\s،,؟?!.]+/).map(function(w){var v=[w,w.replace(/^[ولب]/,'')];return v.concat(v.map(function(x){return x.replace(/^ال/,'')}))})),st=null,ys=[],tr=null;
   if(/ابتدا/.test(s))st='p';else if(/اعداد/.test(s))st='e';else if(/ثانو|بكالوريا/.test(s))st='s';
   Object.keys(ORD).forEach(function(n){if(ORD[n].some(function(w){return tk.indexOf(w)>-1}))ys.push(+n)});
   if(/ازهر/.test(s))tr='أزهر';else if(/لغات/.test(s))tr='لغات';else if(tk.indexOf('عام')>-1)tr='عام';
   return {st:st,ys:ys,tr:tr}
 }
 function lines(rows){return rows.map(function(r){return '• '+[r.m,r.t,r.d].filter(Boolean).join(' - ')}).join('\n')}
-function sched(d){
+function bySubject(rows,q){var s=norm(q),f=rows.filter(function(r){var w=norm(r.m).split(' ')[0];return w!=='المواد'&&s.indexOf(w.replace(/^ال/,''))>-1});return f.length?f:rows}
+function sched(d,q){
   if(!d.st&&!d.ys.length)return null;
   if(!d.st)return {a:'تقصد أنهي مرحلة؟ اكتب السنة مع المرحلة، مثلاً: مواعيد تانية إعدادي.'};
   if(!d.ys.length)return {a:'اكتب السنة اللي عايز مواعيدها، مثلاً: مواعيد تانية إعدادي أزهر.'};
@@ -341,8 +342,8 @@ function sched(d){
   d.ys.forEach(function(n){
     var nm=YN[d.st][n-1];if(!nm)return;names.push(nm);
     var S=SCHEDULE[nm];if(!S)return;
-    if(Array.isArray(S)){if(S.length)add(nm,S);return}
-    (d.tr?[d.tr]:['عام','أزهر','لغات']).forEach(function(k){if(S[k]&&S[k].length)add(nm+' ('+k+')',S[k])});
+    if(Array.isArray(S)){if(S.length)add(nm,bySubject(S,q));return}
+    (d.tr?[d.tr]:['عام','أزهر','لغات']).forEach(function(k){if(S[k]&&S[k].length)add(nm+' ('+k+')',bySubject(S[k],q))});
   });
   if(!names.length)return {a:'السنة دي مش موجودة في المرحلة اللي اخترتها. اكتب مثلاً: مواعيد تانية إعدادي.'};
   if(!groups.length)return {a:'مواعيد '+names.join(' و')+(d.tr?' ('+d.tr+')':'')+' لسه مش متضافة في الموقع. كلمنا على واتساب ونبعتهالك.',l:WA};
@@ -353,7 +354,7 @@ function find(q){
   var s=norm(q),best=null,bs=0;
   KB.forEach(function(e){var c=0;e.n.forEach(function(k){if(s.indexOf(k)>-1)c++});if(c>bs){bs=c;best=e}});
   var d=detect(q),isS=SK.some(function(k){return s.indexOf(k)>-1});
-  if(isS||(d.st&&d.ys.length&&(!best||best.k.indexOf('مراحل')>-1))){var r=sched(d);if(r)return r}
+  if(isS||(d.st&&d.ys.length&&(!best||best.k.indexOf('مراحل')>-1||best.k.indexOf('مدرس')>-1))){var r=sched(d,q);if(r)return r}
   return best||NONE
 }
 
